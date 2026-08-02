@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { Boot } from './scenes/Boot';
 import { Preload } from './scenes/Preload';
 import { Game } from './scenes/Game';
+import { BossScene } from './scenes/BossScene';
 
 export const GAME_WIDTH = 320;
 export const GAME_HEIGHT = 240;
@@ -11,7 +12,7 @@ const config: Phaser.Types.Core.GameConfig = {
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
   parent: 'game-container',
-  backgroundColor: '#1a1a2e',
+  backgroundColor: '#3377CC',
   pixelArt: true,
   scale: {
     mode: Phaser.Scale.FIT,
@@ -20,11 +21,11 @@ const config: Phaser.Types.Core.GameConfig = {
   physics: {
     default: 'arcade',
     arcade: {
-      gravity: { x: 0, y: 0 },
+      gravity: { x: 0, y: 420 },
       debug: import.meta.env.DEV,
     },
   },
-  scene: [Boot, Preload, Game],
+  scene: [Boot, Preload, Game, BossScene],
 };
 
 new Phaser.Game(config);
